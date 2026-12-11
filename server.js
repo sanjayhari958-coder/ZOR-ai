@@ -1,4 +1,3 @@
-
 import express from "express";
 import cors from "cors";
 import dotenv from "dotenv";
@@ -10,11 +9,10 @@ const app = express();
 
 app.use(cors());
 app.use(express.json());
-app.use(express.static("."));
+app.use(express.static("public"));
 
 const client = new OpenAI({
     apiKey: process.env.OPENAI_API_KEY
-
 });
 
 app.post("/api/chat", async (req, res) => {
@@ -28,8 +26,8 @@ app.post("/api/chat", async (req, res) => {
         }
 
         const response = await client.responses.create({
-            model: "gpt-5.5",
-            instructions: "You are ZOR AI, a helpful AI assistant. Reply clearly and helpfully.",
+            model: process.env.OPENAI_MODEL || "gpt-5.5",
+            instructions: "You are ZOR AI, a helpful AI assistant.",
             input: message
         });
 
@@ -39,7 +37,6 @@ app.post("/api/chat", async (req, res) => {
 
     } catch (error) {
         console.error(error);
-
         res.status(500).json({
             error: "AI response failed"
         });
@@ -49,5 +46,5 @@ app.post("/api/chat", async (req, res) => {
 const PORT = process.env.PORT || 3000;
 
 app.listen(PORT, () => {
-    console.log(`ZOR AI server running on port ${PORT}`);
+    console.log(`ZOR AI running on port ${PORT}`);
 });
