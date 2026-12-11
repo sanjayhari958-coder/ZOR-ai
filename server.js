@@ -10,13 +10,11 @@ const app = express();
 
 app.use(cors());
 app.use(express.json());
+app.use(express.static("."));
 
 const client = new OpenAI({
     apiKey: process.env.OPENAI_API_KEY
-});
 
-app.get("/", (req, res) => {
-    res.send("ZOR AI Backend is running!");
 });
 
 app.post("/api/chat", async (req, res) => {
