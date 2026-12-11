@@ -1,0 +1,46 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZOR AI</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app">
+        <aside class="sidebar">
+            <h2>ZOR AI</h2>
+            <button id="new-chat">+ New Chat</button>
+            <div id="chat-history"></div>
+        </aside>
+
+        <main class="main">
+            <header>
+                <h2>ZOR AI</h2>
+            </header>
+
+            <section id="chat-box">
+                <div class="welcome">
+                    <h1>Welcome to ZOR AI</h1>
+                    <p>Your Personal AI Assistant</p>
+                </div>
+            </section>
+
+            <form id="chat-form">
+                <input
+                    type="text"
+                    id="user-input"
+                    placeholder="Ask anything..."
+                    autocomplete="off"
+                    required
+                >
+                <button type="submit">Send</button>
+            </form>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
